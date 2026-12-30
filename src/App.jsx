@@ -883,25 +883,25 @@ function Contact() {
 
     const form = e.currentTarget;
     const formData = new FormData(form);
-    const apiUrl = import.meta.env.DEV
-      ? (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(
-          /\/+$/,
-          "",
-        )
-      : "";
+    const submission = new URLSearchParams(formData);
+    submission.set("_subject", `Portfolio contact: ${formData.get("subject")}`);
+    submission.set("_template", "table");
 
     try {
       const response = await fetch(
-        `${apiUrl}/api/contact`,
+        `https://formsubmit.co/ajax/${email}`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(Object.fromEntries(formData.entries())),
+          headers: { Accept: "application/json" },
+          body: submission,
         },
       );
       const result = await response.json();
 
-      if (!response.ok) {
+      if (
+        !response.ok ||
+        (result.success !== true && result.success !== "true")
+      ) {
         throw new Error(result.message || "Unable to send your message.");
       }
 

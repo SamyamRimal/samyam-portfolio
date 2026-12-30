@@ -2,21 +2,11 @@
 
 ## Contact form email setup
 
-The contact form sends submissions through Gmail SMTP. The Vercel deployment
-uses `api/contact.js` as `/api/contact`; local development uses the Express
-server. Create a Gmail App Password for `samyamrimal@gmail.com` (Google requires
-2-Step Verification). Never put the app password in frontend code or commit it.
-
-For local development, copy `server/.env.example` to `server/.env` and set
-`SMTP_USER` and `SMTP_PASS` (paste the 16-character app password without
-spaces). Run `npm run dev` from `server`, then run `npm run dev` from the
-repository root. For Vercel, add `SMTP_USER` and `SMTP_PASS` in the project's
-Environment Variables settings, then redeploy. `MAIL_TO` defaults to
-`samyamrimal@gmail.com`.
-
-MongoDB is optional for email delivery. If `MONGODB_URI` is configured, messages
-are also saved to MongoDB; email delivery still works when MongoDB is not
-configured or unavailable.
+The contact form submits directly to FormSubmit and does not use this project's
+backend or database. On the first submission, FormSubmit sends a verification
+email to `samyamrimal@gmail.com`; click its activation link to enable delivery.
+FormSubmit's documentation says submissions are retained in its archive for 30
+days.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
