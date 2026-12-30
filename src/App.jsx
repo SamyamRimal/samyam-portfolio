@@ -883,8 +883,12 @@ function Contact() {
 
     const form = e.currentTarget;
     const formData = new FormData(form);
-    const apiUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000")
-      .replace(/\/+$/, "");
+    const apiUrl = import.meta.env.DEV
+      ? (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(
+          /\/+$/,
+          "",
+        )
+      : "";
 
     try {
       const response = await fetch(
@@ -905,9 +909,11 @@ function Contact() {
       setFormSubmitted(true);
     } catch (error) {
       setFormError(
-        error instanceof Error
-          ? error.message
-          : "Unable to send your message. Please try again.",
+        error instanceof TypeError
+          ? `Unable to reach the contact service. Please email ${email} directly.`
+          : error instanceof Error
+            ? error.message
+            : "Unable to send your message. Please try again.",
       );
     } finally {
       setFormSending(false);
