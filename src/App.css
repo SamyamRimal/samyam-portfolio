@@ -1697,6 +1697,25 @@ textarea {
   box-shadow: 0 10px 28px var(--accent-glow);
 }
 
+.submit-btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.contact-form-message {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.contact-form-message.error {
+  color: #ff7777;
+}
+
+.contact-form-message.success {
+  color: #63d99b;
+}
+
 /* Responsive Grid */
 @media (max-width: 900px) {
   .contact-grid {

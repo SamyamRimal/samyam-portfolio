@@ -864,6 +864,8 @@ function Experience() {
 function Contact() {
   const [copied, setCopied] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formSending, setFormSending] = useState(false);
+  const [formError, setFormError] = useState("");
 
   const email = "samyamrimal@gmail.com";
 
@@ -873,10 +875,43 @@ function Contact() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => setFormSubmitted(false), 4000);
+    setFormSending(true);
+    setFormSubmitted(false);
+    setFormError("");
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const apiUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000")
+      .replace(/\/+$/, "");
+
+    try {
+      const response = await fetch(
+        `${apiUrl}/api/contact`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(formData.entries())),
+        },
+      );
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to send your message.");
+      }
+
+      form.reset();
+      setFormSubmitted(true);
+    } catch (error) {
+      setFormError(
+        error instanceof Error
+          ? error.message
+          : "Unable to send your message. Please try again.",
+      );
+    } finally {
+      setFormSending(false);
+    }
   };
 
   return (
@@ -980,7 +1015,14 @@ function Contact() {
           <form className="contact-form-card" onSubmit={handleSubmit}>
             <div className="form-group">
               <label htmlFor="name">Your Name</label>
-              <input type="text" id="name" required placeholder="Name" />
+              <input
+                type="text"
+                id="name"
+                name="name"
+                maxLength="100"
+                required
+                placeholder="Name"
+              />
             </div>
 
             <div className="form-group">
@@ -988,6 +1030,8 @@ function Contact() {
               <input
                 type="email"
                 id="email"
+                name="email"
+                maxLength="254"
                 required
                 placeholder="abc@gmail.com"
               />
@@ -998,6 +1042,8 @@ function Contact() {
               <input
                 type="text"
                 id="subject"
+                name="subject"
+                maxLength="200"
                 required
                 placeholder="Project Inquiry / Job Opportunity"
               />
@@ -1007,14 +1053,30 @@ function Contact() {
               <label htmlFor="message">Message</label>
               <textarea
                 id="message"
+                name="message"
                 rows="5"
+                maxLength="5000"
                 required
                 placeholder="Tell me about your idea or project..."
               ></textarea>
             </div>
 
-            <button type="submit" className="submit-btn">
-              {formSubmitted ? "Message Sent! ✓" : "Send Message"}
+            {formError && (
+              <p className="contact-form-message error" role="alert">
+                {formError}
+              </p>
+            )}
+            {formSubmitted && (
+              <p className="contact-form-message success" role="status">
+                Your message was sent. Thank you for reaching out!
+              </p>
+            )}
+            <button type="submit" className="submit-btn" disabled={formSending}>
+              {formSending
+                ? "Sending..."
+                : formSubmitted
+                  ? "Message Sent! ✓"
+                  : "Send Message"}
             </button>
           </form>
         </div>
