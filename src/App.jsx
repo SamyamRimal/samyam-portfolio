@@ -765,7 +765,6 @@ const experienceData = [
       "Infrastructure & Network: Manage overall school ICT infrastructure, troubleshooting system hardware, workstation maintenance, and campus network connectivity.",
       "Digital Media & Graphics: Design visual announcements, social media graphics, and event media assets for official school channels.",
       "Computer Science Educator: Teach core computer science and programming fundamentals to Grade 8 and 9 students.",
-      "Mathematics Instructor: Deliver structured mathematics curriculum and problem-solving modules for Grade 6 and 7 classes.",
     ],
     techTags: [
       "IT Support",
